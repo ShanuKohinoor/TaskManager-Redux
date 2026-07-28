@@ -19,7 +19,7 @@ export const fetchTasks = createAsyncThunk(
         const token = getState().auth.token;
         
         const res = await axios.get(
-          'http://localhost:5000/api/tasks',
+          `${import.meta.env.VITE_API_URL}/api/tasks`,
           {
             headers:{
               Authorization:`Bearer ${token}`
@@ -40,7 +40,7 @@ export const createTask = createAsyncThunk(
       // Get token from Redux
         const token = getState().auth.token;
 
-        const res = await axios.post('http://localhost:5000/api/tasks',
+        const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/tasks`,
           newTask,
           {
             headers:{
@@ -58,7 +58,7 @@ export const deleteTask =createAsyncThunk(
       async(id,{getState})=>{
         const token = getState().auth.token;
 
-        await axios.delete(`http://localhost:5000/api/tasks/${id}`,
+        await axios.delete(`${import.meta.env.VITE_API_URL}/api/tasks/${id}`,
           {
             headers:{
             Authorization:`Bearer ${token}`
@@ -74,7 +74,7 @@ export const updateTask = createAsyncThunk(
       'tasks/updateTask',
        async({updatedTask,id},{getState})=>{
         const token = getState().auth.token
-        const res = await axios.put(`http://localhost:5000/api/tasks/${id}`,
+        const res = await axios.put(`${import.meta.env.VITE_API_URL}/api/tasks/${id}`,
           updatedTask,
         {
           headers:{
@@ -90,7 +90,7 @@ export const updateStatus = createAsyncThunk(
     async({status,id},{getState})=>{
       const token = getState().auth.token;
 
-        const res = await axios.put(`http://localhost:5000/api/tasks/${id}`,
+        const res = await axios.put(`${import.meta.env.VITE_API_URL}/api/tasks/${id}`,
           {status},
         {
           headers:{

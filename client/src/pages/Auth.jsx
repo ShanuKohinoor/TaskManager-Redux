@@ -76,12 +76,12 @@ export default function Auth() {
       let res;
 
       if (isLogin) {
-        res = await axios.post("http://localhost:5000/api/auth/login", {
+        res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, {
           email,
           password,
         });
       } else {
-        res = await axios.post("http://localhost:5000/api/auth/register", {
+       res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/register`, {
           name,
           email,
           password,

@@ -11,7 +11,7 @@ const initialState ={
 export const generateAITasks = createAsyncThunk(
     'ai/generateAITask',
     async (prompt)=>{
-        const res = await axios.post('http://localhost:5000/api/ai/generate-task',{prompt})
+        const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/ai/generate-task`,{prompt})
         return res.data
     }
 )
@@ -30,6 +30,8 @@ const aiSlice = createSlice({
           })
 
           .addCase(generateAITasks.fulfilled,(state,action)=>{
+                console.log("AI RESPONSE:", action.payload)
+
             state.generatedTasks = action.payload.task.tasks
             state.loading = false;
             state.error = null
