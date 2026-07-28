@@ -31,6 +31,12 @@ const taskSchema= new mongoose.Schema({
     category:{
         type:String,
         default:'General'
+    },
+    //Store user of the task
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
+        required:true
     }
 },{
     timestamps:true

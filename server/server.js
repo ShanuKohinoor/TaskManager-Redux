@@ -1,10 +1,15 @@
+import "dotenv/config";
+
 import express from "express"
-import dotenv from "dotenv"
 import cors from "cors"
 import connectDB from "./config/db.js"
 import taskRoutes from "./routes/taskRoutes.js"
+import authRoutes from "./routes/authRoutes.js"
 
-dotenv.config()
+import aiRoutes from "./routes/aiRoutes.js";
+
+
+
 
 
 const app = express();
@@ -19,11 +24,12 @@ app.use(cors({
 
 // Test API
 app.get("/", (req, res) => {
-    res.send("SmartTask Backend is running 🚀");
+    res.send("SmartTask Backend is running");
 });
 
 app.use('/api/tasks',taskRoutes)
-
+app.use('/api/auth',authRoutes)
+app.use( '/api/ai',aiRoutes);
 // Server
 const PORT = process.env.PORT || 5000;        
 

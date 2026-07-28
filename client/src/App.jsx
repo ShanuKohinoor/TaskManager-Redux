@@ -1,10 +1,12 @@
 import Protected from "./components/Protected";
+import { Routes,Route } from "react-router-dom";
 
 import { lazy,Suspense } from "react";
 
 const Login = lazy(()=> import('./pages/Auth'))
 const DashBoard = lazy(()=> import ('./pages/DashBoard'))
-import { Routes,Route } from "react-router-dom";
+const Profile = lazy(()=>import('./pages/Profile'))
+
 
 export default function App(){
 
@@ -17,6 +19,14 @@ export default function App(){
                 <DashBoard/>
           </Protected>
         }/>
+        <Route
+          path="/profile"
+          element={
+            <Protected>
+                <Profile/>
+            </Protected>
+          }
+          />
       </Routes>
     </Suspense>
   )

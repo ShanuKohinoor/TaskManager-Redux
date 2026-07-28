@@ -1,14 +1,22 @@
-# Environment variables
-.env
-
 # Dependencies
 node_modules/
 
-# Editor settings
-.vscode/
+# Environment variables
+.env
+*.env
 
-# Build output
+# Build files
 dist/
+build/
 
 # Logs
+logs/
 *.log
+
+# Editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

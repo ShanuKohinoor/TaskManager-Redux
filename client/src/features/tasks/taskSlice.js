@@ -13,17 +13,40 @@ const initialState = {
 // To fetch task from MongoDB
 export const fetchTasks = createAsyncThunk(
       'tasks/fetchTasks',
-      async ()=>{
-        const res = await axios.get('http://localhost:5000/api/tasks')
+      async (_, {getState})=>{
+
+        // Get JWT token from Redux auth state
+        const token = getState().auth.token;
+        
+        const res = await axios.get(
+          'http://localhost:5000/api/tasks',
+          {
+            headers:{
+              Authorization:`Bearer ${token}`
+            }
+          }
+        )
+
         return res.data;
       }
 )
+
 // To Add task to MongoDB
 
 export const createTask = createAsyncThunk(
     'tasks/createTask',
-    async(newTask)=>{
-        const res = await axios.post('http://localhost:5000/api/tasks',newTask)
+    async(newTask,{getState})=>{
+
+      // Get token from Redux
+        const token = getState().auth.token;
+
+        const res = await axios.post('http://localhost:5000/api/tasks',
+          newTask,
+          {
+            headers:{
+              Authorization:`Bearer ${token}`
+            }
+          })
         return res.data;
     }
 )
@@ -32,8 +55,16 @@ export const createTask = createAsyncThunk(
 
 export const deleteTask =createAsyncThunk(
       'tasks/deleteTask',
-      async(id)=>{
-        await axios.delete(`http://localhost:5000/api/tasks/${id}`)
+      async(id,{getState})=>{
+        const token = getState().auth.token;
+
+        await axios.delete(`http://localhost:5000/api/tasks/${id}`,
+          {
+            headers:{
+            Authorization:`Bearer ${token}`
+          }
+        }
+      )
         return id;
       }
 )
@@ -41,16 +72,31 @@ export const deleteTask =createAsyncThunk(
 // To update Task in DB
 export const updateTask = createAsyncThunk(
       'tasks/updateTask',
-       async({updatedTask,id})=>{
-        const res = await axios.put(`http://localhost:5000/api/tasks/${id}`,updatedTask)
+       async({updatedTask,id},{getState})=>{
+        const token = getState().auth.token
+        const res = await axios.put(`http://localhost:5000/api/tasks/${id}`,
+          updatedTask,
+        {
+          headers:{
+            Authorization: `Bearer ${token}`
+          }
+        })
         return res.data
        }
 )
 // To update status in DB
 export const updateStatus = createAsyncThunk(
     'tasks/updateStatus',
-    async({status,id})=>{
-        const res = await axios.put(`http://localhost:5000/api/tasks/${id}`,{status})
+    async({status,id},{getState})=>{
+      const token = getState().auth.token;
+
+        const res = await axios.put(`http://localhost:5000/api/tasks/${id}`,
+          {status},
+        {
+          headers:{
+            Authorization: `Bearer ${token}`
+          }
+        })
         return res.data
     }
 )
