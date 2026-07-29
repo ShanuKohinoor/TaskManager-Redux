@@ -42,7 +42,7 @@ export default function Auth() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-      resetFormState()    // reset every field
+    resetFormState()    // reset every field
 
     if (!isLogin && !name) {
       setNameError("Please enter your name");
@@ -81,7 +81,7 @@ export default function Auth() {
           password,
         });
       } else {
-       res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/register`, {
+        res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/register`, {
           name,
           email,
           password,
@@ -110,39 +110,120 @@ export default function Auth() {
     }
   };
 
+
   return (
-   <div className="min-h-screen overflow-y-auto bg-[#f3f0ff] flex items-center justify-center p-4 sm:p-6 font-sans">
+    <div className="
+      min-h-screen
+      overflow-y-auto
+      bg-[#f3f0ff]
+      flex
+      items-center
+      justify-center
+      p-4
+      sm:p-6
+      font-sans
+    ">
 
       {/* Notification */}
       {successMessage && (
-        <div className="fixed top-6 right-6 bg-[#8cc63f] text-white px-5 py-3 rounded-2xl shadow-xl z-50 font-semibold flex items-center gap-2 overflow-hidden">
-          <CheckCircle size={16} />
-          <span>{successMessage}</span>
-          <div className="absolute bottom-0 left-0 h-1 w-full bg-white/80 animate-[shrink_5s_linear_forwards]" />
-        </div>
-      )}
+        <div
+          className="
+            fixed
+            top-4
+            right-4
+            sm:top-6
+            sm:right-6
+            bg-[#8cc63f]
+            text-white
+            px-3
+            py-2
+            sm:px-5
+            sm:py-3
+            rounded-xl
+            sm:rounded-2xl
+            shadow-xl
+            z-50
+            font-semibold
+            flex
+            items-center
+            gap-1.5
+            sm:gap-2
+            text-xs
+            sm:text-sm
+            max-w-[260px]
+            sm:max-w-none
+            overflow-hidden
+          "
+        >
+          <CheckCircle 
+            size={14}
+            className="sm:w-4 sm:h-4 shrink-0"
+          />
 
-      {/* Main Outer Card */}
+          <span>
+            {successMessage}
+          </span>
+
           <div
             className="
-            w-full
-            max-w-[1080px]
-            bg-[#f8f6ff]
-            border-2
-            border-[#dcd6ff]
-            rounded-[2.5rem]
-            shadow-lg
-            flex
-            flex-col
-            lg:flex-row
-            overflow-hidden
+              absolute
+              bottom-0
+              left-0
+              h-1
+              w-full
+              bg-white/80
+              animate-[shrink_5s_linear_forwards]
             "
-          >
+          />
+        </div>
+      )}
+      
+      {/* Main Outer Card */}
+      <div
+        className="
+          w-full
+          max-w-[1080px]
+          my-6
+          bg-[#f8f6ff]
+          border-2
+          border-[#dcd6ff]
+          rounded-[2.5rem]
+          shadow-lg
+          flex
+          flex-col
+          lg:flex-row
+          overflow-hidden
+        "
+      >
 
-          {/* LEFT BRAND SECTION */}
-        <div className="hidden lg:flex lg:w-1/2 bg-[#ede9ff] border-b-2 lg:border-b-0 lg:border-r-2 border-[#dcd6ff] flex flex-col items-center justify-center p-8 lg:p-12 text-center">
-                      {/* Logo Header */}
-            <div className="
+
+        {/* LEFT BRAND SECTION */}
+
+        <div
+          className="
+            flex
+            w-full
+            lg:w-1/2
+            bg-[#ede9ff]
+            border-b-2
+            lg:border-b-0
+            lg:border-r-2
+            border-[#dcd6ff]
+            flex-col
+            items-center
+            justify-center
+            p-5
+            sm:p-8
+            lg:p-12
+            text-center
+          "
+        >
+
+
+          {/* Logo Header */}
+
+          <div
+            className="
               flex
               flex-col
               sm:flex-row
@@ -150,131 +231,255 @@ export default function Auth() {
               items-center
               gap-2
               sm:gap-3
-              mb-8
-            ">
+              mb-6
+              lg:mb-8
+            "
+          >
 
-              <div
-                className="
-                  w-14
-                  h-14
-                  sm:w-12
-                  sm:h-12
-                  flex
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  overflow-hidden
-                "
-              >
-                <img
-                  src={smartTaskLogo}
-                  alt="SmartTask Logo"
-                  className="
-                    w-full
-                    h-full
-                    object-cover
-                  "
-                />
-              </div>
+            <div
+              className="
+                w-12
+                h-12
+                sm:w-14
+                sm:h-14
+                flex
+                items-center
+                justify-center
+                rounded-2xl
+                overflow-hidden
+              "
+            >
 
-              <h1
+              <img
+                src={smartTaskLogo}
+                alt="SmartTask Logo"
                 className="
-                  text-xl
-                  sm:text-2xl
-                  font-black
-                  text-[#16123f]
-                  tracking-tight
+                  w-full
+                  h-full
+                  object-cover
                 "
-              >
-                SmartTask
-              </h1>
+              />
 
             </div>
 
 
+            <h1
+              className="
+                text-xl
+                sm:text-2xl
+                font-black
+                text-[#16123f]
+                tracking-tight
+              "
+            >
+              SmartTask
+            </h1>
+
+          </div>
+
+
+
           {/* Illustration */}
-          <div className="w-full max-w-[380px] mb-8 flex items-center justify-center">
+
+          <div
+            className="
+              w-36
+              sm:w-52
+              lg:w-full
+              lg:max-w-[380px]
+              mb-4
+              lg:mb-8
+              flex
+              items-center
+              justify-center
+            "
+          >
+
             <img
               src={brandIllustration}
               alt="Brand Illustration"
-              className="w-full h-auto object-contain mix-blend-multiply"
+              className="
+                w-full
+                h-auto
+                object-contain
+                mix-blend-multiply
+              "
             />
+
           </div>
 
+
+
           {/*Motivational message*/}
+
           <div className="max-w-xs space-y-2">
-            <h2 className="text-2xl font-black text-[#16123f] tracking-tight">
+
+            <h2
+              className="
+                text-xl
+                sm:text-2xl
+                font-black
+                text-[#16123f]
+                tracking-tight
+              "
+            >
               Turn Plans Into Action
             </h2>
-            <p className="text-md font-medium text-[#16123f]/70 leading-relaxed">
-               Small steps every day lead to big achievements.
+
+
+            <p
+              className="
+                text-sm
+                sm:text-md
+                font-medium
+                text-[#16123f]/70
+                leading-relaxed
+              "
+            >
+              Small steps every day lead to big achievements.
             </p>
+
           </div>
+
 
         </div>
 
+
         {/* RIGHT AUTH SECTION */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-6 lg:p-12 bg-[#f8f6ff]">
-          
-            <div
-              className={`
-                w-full
-                ${isLogin ? "max-w-[400px]" : "max-w-[370px]"}
-                bg-[#ffffff]/60
-                backdrop-blur-md
-                border-2
-                border-[#dcd6ff]
-                rounded-[2rem]
-                ${isLogin ? "p-8" : "p-6"}
-                shadow-sm
-              `}
-            >            
+        <div
+          className="
+            w-full
+            lg:w-1/2
+            flex
+            items-center
+            justify-center
+            p-4
+            sm:p-6
+            lg:p-12
+            bg-[#f8f6ff]
+          "
+        >
+
+          <div
+            className={`
+              w-full
+              ${isLogin ? "max-w-[400px]" : "max-w-[370px]"}
+              bg-[#ffffff]/60
+              backdrop-blur-md
+              border-2
+              border-[#dcd6ff]
+              rounded-[2rem]
+              ${isLogin ? "p-6 sm:p-8" : "p-5 sm:p-6"}
+              shadow-sm
+            `}
+          >
+
+
             {/* Toggle Switching */}
-            <div className="flex mb-2 bg-[#ede9ff] rounded-2xl p-1.5 border border-[#dcd6ff]">
+
+            <div
+              className="
+                flex
+                mb-3
+                bg-[#ede9ff]
+                rounded-2xl
+                p-1.5
+                border
+                border-[#dcd6ff]
+              "
+            >
+
               <button
                 type="button"
                 onClick={() => {
                   setIsLogin(true);
                 }}
-              className={`flex-1 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 ${
-                isLogin
-                  ? "bg-[#8b7bd8] text-white shadow-md"
-                  : "text-[#16123f]/60 hover:text-[#16123f]"
-              }`}
+                className={`
+                  flex-1
+                  py-2.5
+                  rounded-xl
+                  font-bold
+                  text-sm
+                  transition-all
+                  duration-200
+                  ${
+                    isLogin
+                      ? "bg-[#8b7bd8] text-white shadow-md"
+                      : "text-[#16123f]/60 hover:text-[#16123f]"
+                  }
+                `}
               >
                 Login
               </button>
+
 
               <button
                 type="button"
                 onClick={() => {
                   setIsLogin(false);
                 }}
-              className={`flex-1 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 ${
-                !isLogin
-                  ? "bg-[#8b7bd8] text-white shadow-md"
-                  : "text-[#16123f]/60 hover:text-[#16123f]"
-              }`}
+                className={`
+                  flex-1
+                  py-2.5
+                  rounded-xl
+                  font-bold
+                  text-sm
+                  transition-all
+                  duration-200
+                  ${
+                    !isLogin
+                      ? "bg-[#8b7bd8] text-white shadow-md"
+                      : "text-[#16123f]/60 hover:text-[#16123f]"
+                  }
+                `}
               >
                 Signup
               </button>
+
             </div>
 
+
+
             {/* Form Title */}
-            <h2 className="text-center text-lg font-bold text-[#16123f] mt-1">
+
+            <h2
+              className="
+                text-center
+                text-lg
+                font-bold
+                text-[#16123f]
+                mt-1
+                mb-2
+              "
+            >
               {isLogin ? "Welcome Back" : "Create an Account"}
             </h2>
 
+
+
             {/* Form */}
+
             <form
               onSubmit={handleSubmit}
-              className={isLogin ? "space-y-4" : "space-y-1.5"}
-            >              
+              className={isLogin ? "space-y-4" : "space-y-2"}
+            >
+
+
               {!isLogin && (
+
                 <div>
-                  <label className="block mb-1 text-sm font-semibold text-[#16123f]">
-                      Username
+
+                  <label className="
+                    block
+                    mb-1
+                    text-sm
+                    font-semibold
+                    text-[#16123f]
+                  ">
+                    Username
                   </label>
+
+
                   <input
                     type="text"
                     value={name}
@@ -283,46 +488,126 @@ export default function Auth() {
                       setName(e.target.value);
                       setNameError('')
                     }}
-                    className={`w-full bg-white border border-[#d6ccff] rounded-xl px-4 ${isLogin ? "py-3.5" : "py-2.5"}  
-                    text-sm font-medium text-[#16123f] placeholder-[#16123f]/40 focus:outline-none focus:border-[#8f7df8]
-                     focus:ring-2 focus:ring-[#8f7df8]/20 transition-all shadow-sm`} 
+                    className="
+                      w-full
+                      bg-white
+                      border
+                      border-[#d6ccff]
+                      rounded-xl
+                      px-4
+                      py-3
+                      text-sm
+                      font-medium
+                      text-[#16123f]
+                      placeholder-[#16123f]/40
+                      focus:outline-none
+                      focus:border-[#8f7df8]
+                      focus:ring-2
+                      focus:ring-[#8f7df8]/20
+                      transition-all
+                      shadow-sm
+                    "
                   />
+
+
                   {nameError && (
-                    <p className="text-red-500 text-xs mt-1.5 flex gap-1.5 items-center font-semibold">
-                      <AlertTriangle size={14} /> {nameError}
+                    <p className="
+                      text-red-500
+                      text-xs
+                      mt-1.5
+                      flex
+                      gap-1.5
+                      items-center
+                      font-semibold
+                    ">
+                      <AlertTriangle size={14} />
+                      {nameError}
                     </p>
                   )}
+
                 </div>
+
               )}
 
+
+
               <div>
-                <label className="block mb-1 text-sm font-semibold text-[#16123f]">
+
+                <label className="
+                  block
+                  mb-1
+                  text-sm
+                  font-semibold
+                  text-[#16123f]
+                ">
                   Email
                 </label>
+
+
                 <input
                   type="email"
                   value={email}
                   placeholder="Enter your email"
                   onChange={(e) =>{
-                   setEmail(e.target.value)
-                   setEmailError('')
-                  }} 
-                    className={`w-full bg-white border border-[#d6ccff] rounded-xl px-4 ${isLogin ? "py-3.5" : "py-2.5"}  
-                    text-sm font-medium text-[#16123f] placeholder-[#16123f]/40 focus:outline-none focus:border-[#8f7df8]
-                     focus:ring-2 focus:ring-[#8f7df8]/20 transition-all shadow-sm`} 
+                    setEmail(e.target.value)
+                    setEmailError('')
+                  }}
+                  className="
+                    w-full
+                    bg-white
+                    border
+                    border-[#d6ccff]
+                    rounded-xl
+                    px-4
+                    py-3
+                    text-sm
+                    font-medium
+                    text-[#16123f]
+                    placeholder-[#16123f]/40
+                    focus:outline-none
+                    focus:border-[#8f7df8]
+                    focus:ring-2
+                    focus:ring-[#8f7df8]/20
+                    transition-all
+                    shadow-sm
+                  "
                 />
+
+
                 {emailError && (
-                  <p className="text-red-500 text-xs mt-1.5 flex gap-1.5 items-center font-semibold">
-                    <AlertTriangle size={14} /> {emailError}
+                  <p className="
+                    text-red-500
+                    text-xs
+                    mt-1.5
+                    flex
+                    gap-1.5
+                    items-center
+                    font-semibold
+                  ">
+                    <AlertTriangle size={14}/>
+                    {emailError}
                   </p>
                 )}
+
               </div>
 
+
+
+
               <div>
-          <label className="block mb-1 text-sm font-semibold text-[#16123f]">
-            Password
-          </label>       
-         <input
+
+                <label className="
+                  block
+                  mb-1
+                  text-sm
+                  font-semibold
+                  text-[#16123f]
+                ">
+                  Password
+                </label>
+
+
+                <input
                   type="password"
                   value={password}
                   placeholder="Enter your password"
@@ -330,22 +615,65 @@ export default function Auth() {
                     setPassword(e.target.value)
                     setPasswordError('')
                   }}
-                    className={`w-full bg-white border border-[#d6ccff] rounded-xl px-4 ${isLogin ? "py-3.5" : "py-2.5"}  
-                    text-sm font-medium text-[#16123f] placeholder-[#16123f]/40 focus:outline-none focus:border-[#8f7df8]
-                     focus:ring-2 focus:ring-[#8f7df8]/20 transition-all shadow-sm`} 
+                  className="
+                    w-full
+                    bg-white
+                    border
+                    border-[#d6ccff]
+                    rounded-xl
+                    px-4
+                    py-3
+                    text-sm
+                    font-medium
+                    text-[#16123f]
+                    placeholder-[#16123f]/40
+                    focus:outline-none
+                    focus:border-[#8f7df8]
+                    focus:ring-2
+                    focus:ring-[#8f7df8]/20
+                    transition-all
+                    shadow-sm
+                  "
                 />
+
+
                 {passwordError && (
-                  <p className="text-red-500 text-xs mt-1.5 flex gap-1.5 items-center font-semibold">
-                    <AlertTriangle size={14} /> {passwordError}
+
+                  <p className="
+                    text-red-500
+                    text-xs
+                    mt-1.5
+                    flex
+                    gap-1.5
+                    items-center
+                    font-semibold
+                  ">
+                    <AlertTriangle size={14}/>
+                    {passwordError}
                   </p>
+
                 )}
+
               </div>
 
+
+
+
               {!isLogin && (
+
                 <div>
-                   <label className="block mb-1 text-sm font-semibold text-[#16123f]">
-                      Confirm Password
-                   </label>
+
+                  <label className="
+                    block
+                    mb-1
+                    text-sm
+                    font-semibold
+                    text-[#16123f]
+                  ">
+                    Confirm Password
+                  </label>
+
+
                   <input
                     type="password"
                     value={confirmPassword}
@@ -354,26 +682,84 @@ export default function Auth() {
                       setConfirmPassword(e.target.value)
                       setConfirmPasswordError('')
                     }}
-                    className={`w-full bg-white border border-[#d6ccff] rounded-xl px-4 ${isLogin ? "py-3.5" : "py-2.5"}  
-                    text-sm font-medium text-[#16123f] placeholder-[#16123f]/40 focus:outline-none focus:border-[#8f7df8]
-                     focus:ring-2 focus:ring-[#8f7df8]/20 transition-all shadow-sm`} 
+                    className="
+                      w-full
+                      bg-white
+                      border
+                      border-[#d6ccff]
+                      rounded-xl
+                      px-4
+                      py-3
+                      text-sm
+                      font-medium
+                      text-[#16123f]
+                      placeholder-[#16123f]/40
+                      focus:outline-none
+                      focus:border-[#8f7df8]
+                      focus:ring-2
+                      focus:ring-[#8f7df8]/20
+                      transition-all
+                      shadow-sm
+                    "
                   />
+
+
                   {confirmPasswordError && (
-                    <p className="text-red-500 text-xs mt-1.5 flex gap-1.5 items-center font-semibold">
-                      <AlertTriangle size={14} /> {confirmPasswordError}
+
+                    <p className="
+                      text-red-500
+                      text-xs
+                      mt-1.5
+                      flex
+                      gap-1.5
+                      items-center
+                      font-semibold
+                    ">
+                      <AlertTriangle size={14}/>
+                      {confirmPasswordError}
                     </p>
+
                   )}
+
                 </div>
+
               )}
+
+
+
+
+
 
               {serverError && (
-                <p className="text-red-500 text-sm font-semibold flex gap-2 items-center justify-center pt-2">
-                  <AlertTriangle size={16} /> {serverError}
+
+                <p className="
+                  text-red-500
+                  text-sm
+                  font-semibold
+                  flex
+                  gap-2
+                  items-center
+                  justify-center
+                  pt-2
+                ">
+                  <AlertTriangle size={16}/>
+                  {serverError}
                 </p>
+
               )}
 
+
+
+
               {/* Action Button */}
-              <div className="pt-1 flex justify-center">
+
+              <div className="
+                pt-2
+                flex
+                justify-center
+              ">
+
+
                 <button
                   type="submit"
                   className="
@@ -395,13 +781,24 @@ export default function Auth() {
                 >
                   {isLogin ? "Login" : "Signup"}
                 </button>
+
+
               </div>
+
+
             </form>
+
+
           </div>
+
 
         </div>
 
+
       </div>
+
+
     </div>
+
   );
 }
