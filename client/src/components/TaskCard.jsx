@@ -13,7 +13,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit }) {
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null);
 
-  // Close menu when clicking outside
+  // Close menu when clicking from outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -34,33 +34,54 @@ function TaskCard({ task, onToggle, onDelete, onEdit }) {
     });
   };
 
-  const priorityStyles = {
-    high: "bg-red-50 text-red-600 border-red-100",
-    medium: "bg-amber-50 text-amber-600 border-amber-100",
-    low: "bg-emerald-50 text-emerald-600 border-emerald-100",
-  };
-
   const isCompleted = task.status === "completed";
+
+  const isOverdue = () => {
+  if (!task.deadline || isCompleted) return false;
+
+  const today = new Date();
+  const deadlineDate = new Date(task.deadline);
+
+  // remove time comparison
+  today.setHours(0,0,0,0);
+  deadlineDate.setHours(0,0,0,0);
+
+  return deadlineDate < today;
+};
+
+const priorityStyles = {
+  high: "bg-red-100 text-red-700 border-red-200",
+  medium: "bg-amber-100 text-amber-700 border-amber-200",
+  low: "bg-emerald-100 text-emerald-700 border-emerald-200",
+};
+
+
+  const overdue = isOverdue();             // To check overdue
+
 
   return (
     <div
       className={`
       relative
+      bg-[#FFFFFF]
       border
-      rounded-2xl
-      p-3.5 sm:p-4
-      shadow-sm
-      hover:shadow-md
+      border-purple-400
+      rounded-3xl
+      p-5
+      shadow-lg
+      hover:shadow-xl
+      hover:-translate-y-1
       transition-all
-      duration-200
+      duration-300
       flex
       flex-col
-      gap-2.5
+      gap-4
+      min-h-[180px]
       overflow-visible
       ${
-        isCompleted
-          ? "bg-slate-50/70 border-slate-200"
-          : "bg-white border-[#b09eff]/40 hover:border-[#b09eff]"
+      isCompleted
+      ? "bg-slate-100 border-slate-300"
+      : "hover:border-purple-300"
       }
       `}
     >
@@ -91,8 +112,10 @@ function TaskCard({ task, onToggle, onDelete, onEdit }) {
 
           <div className="flex-1 min-w-0 flex flex-col gap-0.5">
             <h2
-              className={`text-lg font-semibold truncate transition-colors ${
-                isCompleted ? "line-through text-slate-400" : "text-[#1a1843]"
+              className={`text-lg font-bold truncate transition-colors ${
+              isCompleted
+              ? "line-through text-slate-500"
+              : "text-slate-900"
               }`}
             >
               {task.title}
@@ -100,8 +123,10 @@ function TaskCard({ task, onToggle, onDelete, onEdit }) {
 
             {task.description && (
               <p
-                className={`text-md line-clamp-1 break-words transition-colors ${
-                  isCompleted ? "text-slate-400" : "text-[#1a1843]/70"
+                className={`text-sm leading-relaxed transition-colors ${
+                isCompleted
+                ? "text-slate-500"
+                : "text-slate-600"
                 }`}
               >
                 {task.description}
@@ -161,20 +186,35 @@ function TaskCard({ task, onToggle, onDelete, onEdit }) {
         </div>
       </div>
 
-      {/* Footer Info Row: Category & Dates */}
-      <div className="flex items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
-        {/* Category Pill/Text */}
+      {/* Footer: Category & Dates */}
+    <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs text-slate-600">        {/* Category  */}
         <div className="flex items-center gap-1 text-[#1a1843]/70 font-medium">
           <FaTag className="text-[10px] text-slate-400" />
           <span>{task.category || "General"}</span>
         </div>
 
         {/* Deadline & Target */}
-        <div className="flex items-center gap-3">
           {task.deadline && (
-            <p className="flex items-center gap-1">
-              <FaCalendarAlt className="text-slate-400 text-[10px]" />
-              <span>{formatDate(task.deadline)}</span>
+            <p
+              className={`flex items-center gap-1 font-semibold ${
+                overdue
+                  ? "text-red-600"
+                  : "text-slate-600"
+              }`}
+            >
+              <FaCalendarAlt
+                className={`text-[10px] ${
+                  overdue
+                    ? "text-red-500"
+                    : "text-slate-400"
+                }`}
+              />
+
+              <span>
+                {overdue
+                  ? "Overdue"
+                  : formatDate(task.deadline)}
+              </span>
             </p>
           )}
 
@@ -184,7 +224,6 @@ function TaskCard({ task, onToggle, onDelete, onEdit }) {
               <span>{task.targetTime}</span>
             </p>
           )}
-        </div>
       </div>
     </div>
   );

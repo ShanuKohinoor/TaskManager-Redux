@@ -5,6 +5,7 @@ const initialState = {
     tasks: [],
     search: '',
     filter: 'all',
+    sortBy: 'recent',
     loading: false,
     error: null
 }
@@ -110,6 +111,9 @@ const taskSlice = createSlice({
         },
         setFilter:(state,action)=>{
             state.filter = action.payload
+        },
+        setSortBy:(state,action)=>{
+          state.sortBy = action.payload
         }
     },
     extraReducers:(builder)=>{
@@ -202,5 +206,5 @@ const taskSlice = createSlice({
 })
 
 
-export const {setSearch,setFilter} = taskSlice.actions
+export const {setSearch,setFilter,setSortBy} = taskSlice.actions
 export default taskSlice.reducer
