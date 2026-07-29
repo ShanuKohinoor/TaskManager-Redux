@@ -56,7 +56,7 @@ export default function AITaskGenerator() {
           className="
             w-full
             flex-1
-            bg-[#d0c4ff]
+            bg-white
             border-2
             border-[#b09eff]
             rounded-xl
@@ -67,7 +67,7 @@ export default function AITaskGenerator() {
             text-[#1a1843]
             placeholder:text-[#1a1843]/60
             outline-none
-            focus:bg-[#c4b5ff]
+            focus:bg-[#f2effe]
             transition-all
             duration-300
             resize-none
@@ -118,8 +118,7 @@ export default function AITaskGenerator() {
               .map((task, index) => (
                 <div
             key={index}
-            className="bg-[#ede9fe] border border-[#b09eff] rounded-xl p-4 hover:shadow-md transition overflow-hidden"
-          >
+             className="bg-white border border-[#d0c4ff] rounded-xl p-4 hover:shadow-md transition overflow-hidden"          >
             <h3 className="text-lg font-bold text-[#1a1843]">
               {task.title}
             </h3>

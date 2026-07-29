@@ -135,7 +135,7 @@ const getGreeting = () => {
    <div 
       className="
       min-h-screen 
-      bg-gradient-to-br from-[#f8f7fd] via-[#faf9ff] to-purple-50
+      bg-gradient-to-br from-[#f7f5ff] via-[#f2effe] to-[#e6e0ff]
       p-4 
       sm:p-6 
       md:p-8 
@@ -151,11 +151,11 @@ const getGreeting = () => {
                 mx-auto
                 overflow-visible
                 bg-gradient-to-br
-                from-purple-50
+                from-[#f2effe]
                 via-white
-                to-indigo-50
+                to-[#d0c4ff]
                 border
-                border-purple-100
+                border-[#d0c4ff]
                 rounded-3xl
                 shadow-md
                 p-4
@@ -244,9 +244,10 @@ const getGreeting = () => {
         flex
         items-center
         gap-2
-        bg-purple-50
+        bg-[#f2effe]
         border
-        border-purple-200
+        border-[#d0c4ff]
+        hover:bg-[#d0c4ff]
         p-2
         rounded-2xl
         hover:bg-purple-100
@@ -371,7 +372,7 @@ const getGreeting = () => {
             {!showForm ? (
             <button
               onClick={() => setShowForm(true)}
-              className="w-full md:w-auto flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm tracking-wide px-6 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 active:scale-95 cursor-pointer"
+              className="w-full md:w-auto flex items-center justify-center gap-2 bg-[#8f7cf7] hover:bg-[#7c3aed] text-white font-bold text-sm tracking-wide px-6 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 active:scale-95 cursor-pointer"
             >
               <FaPlus className="text-xs" />
               Add Task
@@ -401,24 +402,42 @@ const getGreeting = () => {
 
         {/* Search */}
         <div className="relative flex-1">
-          <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-300 text-md pointer-events-none z-10" />
+          <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#b09eff] text-sm pointer-events-none" />
+
           <input
             value={search}
             placeholder="Search tasks..."
             onChange={(e) => dispatch(setSearch(e.target.value))}
-            className="peer w-full md:flex-1 transition-all duration-300 ease-in-out rounded-2xl border border-purple-100
-                   bg-purple-50/50 text-slate-800 placeholder-slate-400 pl-11 pr-4 py-3 text-sm font-medium
-                   focus:bg-white focus:outline-none focus:border-purple-300"
+            className="
+              w-full
+              rounded-2xl
+              bg-[#f2effe]
+              border
+              border-[#d0c4ff]
+              pl-11
+              pr-4
+              py-3
+              text-sm
+              text-[#1a1843]
+              placeholder:text-[#8f7cf7]
+              transition-all
+              duration-300
+              focus:outline-none
+              focus:bg-white
+              focus:border-[#8f7cf7]
+              focus:ring-2
+              focus:ring-[#d0c4ff]
+            "
           />
         </div>
 
         {/* Filter Dropdown */}
          <div className="relative w-full md:w-auto">
-            <div className="flex items-center justify-between gap-3 bg-purple-50/50 border border-purple-200 hover:bg-purple-50 rounded-2xl px-4 py-3 text-sm text-slate-700 font-semibold cursor-pointer transition-all duration-200">
+            <div className="flex items-center justify-between gap-3 bg-[#f2effe]/50 border border-[#d0c4ff] hover:bg-[#f2effe] rounded-2xl px-4 py-3 text-sm text-slate-700 font-semibold cursor-pointer transition-all duration-200">
             <span className="flex items-center gap-2 capitalize">
               <FaFilter className="text-md text-purple-400" />
             </span>
-           <FiChevronDown className="text-md text-purple-400" />
+           <FiChevronDown className="text-md text-[#b09eff]" />
           </div>
 
           <select
@@ -441,9 +460,9 @@ const getGreeting = () => {
         items-center
         justify-between
         gap-3
-        bg-purple
+        bg-[#f2effe]
         border
-        border-purple-200
+        border-[#d0c4ff]
         hover:bg-purple-50
         rounded-2xl
         px-4

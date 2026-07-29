@@ -63,9 +63,7 @@ const priorityStyles = {
     <div
       className={`
       relative
-      bg-[#FFFFFF]
       border
-      border-purple-400
       rounded-3xl
       p-5
       shadow-lg
@@ -78,11 +76,13 @@ const priorityStyles = {
       gap-4
       min-h-[180px]
       overflow-visible
-      ${
-      isCompleted
-      ? "bg-slate-100 border-slate-300"
-      : "hover:border-purple-300"
-      }
+    
+        ${                                              // card background
+        isCompleted
+          ? "bg-[#f2effe] border-[#d0c4ff]"
+          : "bg-white border-[#b09eff] hover:border-[#8f7cf7]"
+        }
+      
       `}
     >
       {/* Top Main Section */}
@@ -100,11 +100,11 @@ const priorityStyles = {
               border
               flex items-center justify-center
               transition-all duration-200 cursor-pointer
-              ${
-                isCompleted
-                  ? "bg-blue-600 border-blue-600 text-white shadow-sm"
-                  : "border-slate-300 hover:border-blue-500 bg-white"
-              }
+            ${
+            isCompleted
+            ? "bg-emerald-500 border-emerald-500 text-white shadow-sm"
+            : "border-[#b09eff] hover:border-[#7c3aed] bg-white"
+            }
             `}
           >
             {isCompleted && <FaCheck className="text-[10px]" />}
@@ -113,9 +113,9 @@ const priorityStyles = {
           <div className="flex-1 min-w-0 flex flex-col gap-0.5">
             <h2
               className={`text-lg font-bold truncate transition-colors ${
-              isCompleted
-              ? "line-through text-slate-500"
-              : "text-slate-900"
+                isCompleted
+                ? "line-through text-emerald-700"
+                : "text-[#1a1843]"
               }`}
             >
               {task.title}
@@ -124,9 +124,9 @@ const priorityStyles = {
             {task.description && (
               <p
                 className={`text-sm leading-relaxed transition-colors ${
-                isCompleted
-                ? "text-slate-500"
-                : "text-slate-600"
+                  isCompleted
+                  ? "text-emerald-700/70"
+                  : "text-slate-600"
                 }`}
               >
                 {task.description}
@@ -151,22 +151,22 @@ const priorityStyles = {
             <button
               onClick={() => setShowMenu((prev) => !prev)}
               aria-label="Task options"
-              className="p-1 rounded-lg text-slate-400 hover:text-[#1a1843] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-slate-400 hover:text-[#1a1843] hover:bg-[#f2effe] transition-colors cursor-pointer"
             >
               <FaEllipsisV className="text-xs" />
             </button>
 
             {/* Dropdown Menu */}
             {showMenu && (
-              <div className="absolute right-0 mt-1 w-32 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-20 animate-in fade-in zoom-in-95 duration-100">
+              <div className="absolute right-0 mt-1 w-32 bg-white border border-[#d0c4ff] rounded-xl shadow-lg py-1 z-20 animate-in fade-in zoom-in-95 duration-100">
                 <button
                   onClick={() => {
                     setShowMenu(false);
                     onEdit(task);
                   }}
-                  className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-[#1a1843] hover:bg-slate-50 transition-colors"
+                  className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-[#1a1843] hover:bg-[#f2effe] transition-colors"
                 >
-                  <FaEdit className="text-xs text-slate-500" />
+                  <FaEdit className="text-xs text-[#8f7cf7]" />
                   Edit
                 </button>
 
@@ -187,9 +187,10 @@ const priorityStyles = {
       </div>
 
       {/* Footer: Category & Dates */}
-    <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs text-slate-600">        {/* Category  */}
+    <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#f2effe] text-xs text-slate-600">        
+        {/* Category  */}
         <div className="flex items-center gap-1 text-[#1a1843]/70 font-medium">
-          <FaTag className="text-[10px] text-slate-400" />
+          <FaTag className="text-[10px] text-[#b09eff]" />
           <span>{task.category || "General"}</span>
         </div>
 
@@ -206,7 +207,7 @@ const priorityStyles = {
                 className={`text-[10px] ${
                   overdue
                     ? "text-red-500"
-                    : "text-slate-400"
+                    : "text-[#b09eff]"
                 }`}
               />
 

@@ -42,7 +42,7 @@ export default function TaskForm({closeForm,editTask}){
      const inputValue ="w-full bg-[#d0c4ff] border-2 border-[#b09eff] rounded-lg px-4 py-2.5 text-sm font-medium text-[#1a1843] placeholder-[#1a1843]/60 focus:outline-none focus:bg-[#c4b5ff] transition-all"
 
     return(
-        <div className="bg-[#f2effe] border-2 border-[#b09eff]  rounded-2xl p-4 sm:p-6 w-full sm:max-w-sm md:max-w-md lg:max-w-lg flex flex-col gap-4 text-left font-sans">
+        <div className="bg-[#f2effe] border-2 border-[#b09eff] rounded-2xl p-4 sm:p-6 w-full sm:max-w-sm md:max-w-md lg:max-w-lg flex flex-col gap-4 text-left font-sans">
             <h2 className="font-bold text-[#1a1843] text-lg text-center">{editTask? 'Edit Task' : 'New Task'}</h2>
             
             <div className="flex flex-col gap-1">
@@ -68,6 +68,7 @@ export default function TaskForm({closeForm,editTask}){
                 className={inputValue}
               />
             </div>
+
             <div>
                 <select 
                 value={task.priority}
@@ -118,10 +119,9 @@ export default function TaskForm({closeForm,editTask}){
             </div>
 
 
-
             <button 
                 onClick={handleSubmit}
-                className="w-max bg-[#83ca2a] self-center hover:bg-[#72b024] text-white text-sm font-bold px-5 py-2.5 rounded-lg border border-[#6ba422] transition-colors shadow-sm mt-1"
+                className="w-max bg-[#7c3aed] self-center hover:bg-[#6d28d9] text-white text-sm font-bold px-5 py-2.5 rounded-lg border border-[#5b21b6] transition-colors shadow-sm mt-1"
             >
                 {editTask? 'Edit' : 'Add New Task'}
             </button>
