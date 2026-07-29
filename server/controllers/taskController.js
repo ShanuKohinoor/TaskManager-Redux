@@ -18,31 +18,67 @@
             }
         }
 
-        // Save Created new task
-        export const createTask = async(req,res)=>{
-            try{
-            const {title,description,priority,deadline,targetTime,category} = req.body;
+
+      // Save Created new task
+           export const createTask = async(req,res)=>{
+                try{
+
+                    const {
+                        title,
+                        description,
+                        priority,
+                        deadline,
+                        targetTime,
+                        category
+                    } = req.body;
+
+
             const userId = req.user.id;       // This user will come from req.user = decoded
 
-            const task =  await Task.create({
-                title,
-                description,
-                priority,
-                deadline,
-                targetTime,
-                category,
-                user: userId
-            })
 
-            res.status(201).json(task)
-            }catch(error){
-                res.status(500).json({
-                    message: error.message
-                })
-            }
+        // Check duplicate task for same user
+        const existingTask = await Task.findOne({
+            title: {
+                $regex: `^${title.trim()}$`,
+                $options: "i"
+            },
+            user: userId
+        });
+
+
+        if(existingTask){
+
+            return res.status(409).json({
+                message:"Task already exists"
+            });
+
         }
 
+        const task = await Task.create({
 
+            title: title.trim(),
+            description,
+            priority,
+            deadline,
+            targetTime,
+            category,
+            user:userId
+
+        });
+
+
+        res.status(201).json(task);
+
+    }catch(error){
+
+        res.status(500).json({
+            message:error.message
+        });
+
+    }
+}
+
+       // To delete task
         export const deleteTask = async (req,res)=>{
             try{
 
@@ -74,7 +110,7 @@
         }
 
 
-
+      // To update task
         export const updateTask = async(req,res)=>{
             try{
                 const id = req.params.id;

@@ -36,8 +36,8 @@ export const fetchTasks = createAsyncThunk(
 
 export const createTask = createAsyncThunk(
     'tasks/createTask',
-    async(newTask,{getState})=>{
-
+      async(newTask,{getState,rejectWithValue})=>{
+        try{
       // Get token from Redux
         const token = getState().auth.token;
 
@@ -49,6 +49,12 @@ export const createTask = createAsyncThunk(
             }
           })
         return res.data;
+        
+        }catch(error){
+            return rejectWithValue(
+             error.response?.data?.message || "Failed to create task"
+
+         )}
     }
 )
 
@@ -143,9 +149,9 @@ const taskSlice = createSlice({
             state.loading = false
             state.error = null
           })
-          .addCase(createTask.rejected,(state)=>{
+          .addCase(createTask.rejected,(state,action)=>{
             state.loading = false
-            state.error = 'Failed to create Tasks'
+            state.error = action.payload
           })
 
           .addCase(deleteTask.pending,(state)=>{

@@ -27,22 +27,18 @@ export default function Auth() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // For resetting fields
-  const resetFormState = () => {
-    setName("");
-    setNameError("");
-    setEmail("");
-    setEmailError("");
-    setPassword("");
-    setPasswordError("");
-    setConfirmPassword("");
-    setConfirmPasswordError("");
-    setServerError("");
-  };
+    const clearErrors = () => {
+      setNameError("");
+      setEmailError("");
+      setPasswordError("");
+      setConfirmPasswordError("");
+      setServerError("");
+    };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    resetFormState()    // reset every field
+     
+    clearErrors()               // reset fields
 
     if (!isLogin && !name) {
       setNameError("Please enter your name");
@@ -177,7 +173,7 @@ export default function Auth() {
           />
         </div>
       )}
-      
+
       {/* Main Outer Card */}
       <div
         className="
@@ -393,6 +389,11 @@ export default function Auth() {
                 type="button"
                 onClick={() => {
                   setIsLogin(true);
+                  clearErrors();
+                  setName('')
+                  setEmail('')
+                  setPassword('')
+                  setConfirmPassword('')
                 }}
                 className={`
                   flex-1
@@ -417,7 +418,12 @@ export default function Auth() {
                 type="button"
                 onClick={() => {
                   setIsLogin(false);
-                }}
+                  clearErrors();
+                    setName("");
+                    setEmail("");
+                    setPassword("");
+                    setConfirmPassword("");
+               }}
                 className={`
                   flex-1
                   py-2.5
@@ -438,8 +444,6 @@ export default function Auth() {
 
             </div>
 
-
-
             {/* Form Title */}
 
             <h2
@@ -454,8 +458,6 @@ export default function Auth() {
             >
               {isLogin ? "Welcome Back" : "Create an Account"}
             </h2>
-
-
 
             {/* Form */}
 
@@ -487,6 +489,7 @@ export default function Auth() {
                     onChange={(e) => {
                       setName(e.target.value);
                       setNameError('')
+                      setServerError("");
                     }}
                     className="
                       w-full
@@ -529,8 +532,6 @@ export default function Auth() {
 
               )}
 
-
-
               <div>
 
                 <label className="
@@ -551,6 +552,7 @@ export default function Auth() {
                   onChange={(e) =>{
                     setEmail(e.target.value)
                     setEmailError('')
+                    setServerError("");
                   }}
                   className="
                     w-full
@@ -572,7 +574,6 @@ export default function Auth() {
                     shadow-sm
                   "
                 />
-
 
                 {emailError && (
                   <p className="
@@ -614,6 +615,7 @@ export default function Auth() {
                   onChange={(e) => {
                     setPassword(e.target.value)
                     setPasswordError('')
+                    setServerError("");
                   }}
                   className="
                     w-full
@@ -681,7 +683,8 @@ export default function Auth() {
                     onChange={(e) => {
                       setConfirmPassword(e.target.value)
                       setConfirmPasswordError('')
-                    }}
+                      setServerError("");
+                   }}
                     className="
                       w-full
                       bg-white
@@ -725,11 +728,6 @@ export default function Auth() {
 
               )}
 
-
-
-
-
-
               {serverError && (
 
                 <p className="
@@ -747,8 +745,6 @@ export default function Auth() {
                 </p>
 
               )}
-
-
 
 
               {/* Action Button */}
