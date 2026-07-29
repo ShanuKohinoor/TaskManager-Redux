@@ -111,7 +111,7 @@ export default function Auth() {
   };
 
   return (
-   <div className="h-screen overflow-hidden bg-[#f3f0ff] flex items-center justify-center p-4 sm:p-6 font-sans">
+   <div className="min-h-screen overflow-y-auto bg-[#f3f0ff] flex items-center justify-center p-4 sm:p-6 font-sans">
 
       {/* Notification */}
       {successMessage && (
@@ -127,8 +127,6 @@ export default function Auth() {
             className="
             w-full
             max-w-[1080px]
-            h-full
-            max-h-[650px]
             bg-[#f8f6ff]
             border-2
             border-[#dcd6ff]
@@ -142,7 +140,7 @@ export default function Auth() {
           >
 
           {/* LEFT BRAND SECTION */}
-        <div className="w-full lg:w-1/2 bg-[#ede9ff] border-b-2 lg:border-b-0 lg:border-r-2 border-[#dcd6ff] flex flex-col items-center justify-center p-8 lg:p-12 text-center">
+        <div className="hidden lg:flex lg:w-1/2 bg-[#ede9ff] border-b-2 lg:border-b-0 lg:border-r-2 border-[#dcd6ff] flex flex-col items-center justify-center p-8 lg:p-12 text-center">
                       {/* Logo Header */}
             <div className="
               flex
@@ -274,7 +272,9 @@ export default function Auth() {
             >              
               {!isLogin && (
                 <div>
-                  <label>Username</label>
+                  <label className="block mb-1 text-sm font-semibold text-[#16123f]">
+                      Username
+                  </label>
                   <input
                     type="text"
                     value={name}
@@ -296,7 +296,9 @@ export default function Auth() {
               )}
 
               <div>
-                <label>Email</label>
+                <label className="block mb-1 text-sm font-semibold text-[#16123f]">
+                  Email
+                </label>
                 <input
                   type="email"
                   value={email}
@@ -317,8 +319,10 @@ export default function Auth() {
               </div>
 
               <div>
-                <label>Password</label>
-                <input
+          <label className="block mb-1 text-sm font-semibold text-[#16123f]">
+            Password
+          </label>       
+         <input
                   type="password"
                   value={password}
                   placeholder="Enter your password"
@@ -339,7 +343,9 @@ export default function Auth() {
 
               {!isLogin && (
                 <div>
-                  <label>Confirm Password</label>
+                   <label className="block mb-1 text-sm font-semibold text-[#16123f]">
+                      Confirm Password
+                   </label>
                   <input
                     type="password"
                     value={confirmPassword}
