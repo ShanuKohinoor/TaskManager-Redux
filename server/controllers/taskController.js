@@ -58,7 +58,7 @@
 
             title: title.trim(),
             description,
-            priority,
+            priority: priority || "medium",
             deadline,
             targetTime,
             category,

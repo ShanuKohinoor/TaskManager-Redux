@@ -52,7 +52,7 @@ export const generateTask= async(req,res)=>{
                     {
                         "title":"",
                         "description":"",
-                        "priority":"",
+                        "priority":"medium",
                         "targetTime":"",
                         "deadline":"YYYY-MM-DD",
                         "category":""
@@ -75,67 +75,36 @@ export const generateTask= async(req,res)=>{
              model:"llama-3.1-8b-instant"
         })
 
-        const aiResponse =
-        completion.choices[0].message.content;
+const aiResponse = completion.choices[0].message.content;
+
+const parsedResponse = JSON.parse(aiResponse);
+
+
+            // Safety check for AI priority value
+            parsedResponse.tasks = parsedResponse.tasks.map((task)=>({
+                ...task,
+                priority:
+                ["low","medium","high"].includes(task.priority)
+                ? task.priority
+                : "medium"
+            }));
+
+
+            res.status(200).json({
+                task: parsedResponse
+            });
+                }catch(error){
+
+                    console.log(error);
+
+                    res.status(500).json({
+
+                        message:error.message
+
+                    });
+
+                }
+            }
 
 
 
-        res.status(200).json({
-
-            task: JSON.parse(aiResponse)
-
-        });
-
-
-    }catch(error){
-
-        console.log(error);
-
-        res.status(500).json({
-
-            message:error.message
-
-        });
-
-    }
-}
-
-
-
-// //Save generated tasks
-
-// export const saveGeneratedTask = async(req,res)=>{
-//     try{
-//         const {tasks} = req.body;
-
-//         if(!tasks || tasks.length === 0){
-//             return res.status(400).json({
-//                 message: 'No tasks Provided'
-//             })
-//         }
-
-//         const tasksToSave = tasks.map((task)=>{
-//             return {
-//                 title: task.title,
-//                 description: task.description,
-//                 priority: task.priority.toLowerCase(),
-//                 deadline:task.deadline,
-//                 targetTime:task.targetTime,
-//                 category: task.category,
-//                 user: req.user.id
-//             }
-//         })
-
-//         const savedTask = await Task.insertMany(tasksToSave)
-
-//         res.status(201).json({
-//             message:'AI tasks saved successfully',
-//             tasks: savedTask
-//         })
-
-//     }catch(error){
-//        res.status(500).json({
-//         message: 'Task save failed'
-//        })
-//     }
-// }

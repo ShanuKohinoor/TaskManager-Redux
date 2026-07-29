@@ -7,10 +7,10 @@ export default function TaskForm({closeForm,editTask}){
         editTask || {
         title:'',
         description:'',
-        priority:'',
+        priority:'medium',
         deadline:'',
         targetTime:'',
-        category:''
+        category:'General'
      })
 
 
@@ -31,10 +31,10 @@ export default function TaskForm({closeForm,editTask}){
         setTask({
             title:'',
             description:'',
-            priority:'',
+            priority:'medium',
             deadline:'',
             targetTime:'',
-            category:''
+            category:'General'
         })
         closeForm()
      }

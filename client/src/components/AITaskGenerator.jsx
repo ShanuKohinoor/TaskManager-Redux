@@ -22,7 +22,7 @@ export default function AITaskGenerator() {
       createTask({
         title: task.title,
         description: task.description,
-        priority: task.priority,
+        priority: task.priority || "medium",
         deadline: task.deadline,
         targetTime: task.targetTime,
         category: task.category,

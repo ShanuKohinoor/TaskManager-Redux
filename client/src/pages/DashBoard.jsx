@@ -119,16 +119,34 @@ const getGreeting = () => {
     );
   }
 
-  if (error) {
-    return (
-      <div className="min-h-screen bg-[#f8f7fd] flex items-center justify-center p-5">
-        <div className="bg-rose-50 border border-rose-200 p-6 rounded-3xl max-w-md text-center shadow-sm">
-          <p className="text-rose-600 font-bold mb-2">Something went wrong</p>
-          <p className="text-sm text-rose-500">{error}</p>
+if (error) {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-[#f7f5ff] via-[#f2effe] to-[#e6e0ff] flex items-center justify-center px-4">
+      <div className="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-red-100 p-8 text-center">
+
+        {/* Error Icon */}
+        <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-red-100 flex items-center justify-center">
+          <span className="text-4xl">⚠️</span>
         </div>
+
+        {/* Error message */}
+        <h2 className="text-
+        2xl font-bold text-slate-800">
+          Oops! {error}
+        </h2>
+
+
+        {/* Retry Button */}
+        <button
+          onClick={() => dispatch(fetchTasks())}
+          className="mt-6 px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-2xl font-semibold transition cursor-pointer"
+        >
+         Create New Task
+        </button>
       </div>
-    );
-  }
+    </div>
+  );
+}
 
 
   return (
