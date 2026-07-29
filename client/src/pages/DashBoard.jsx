@@ -89,6 +89,21 @@ filteredTasks = [...filteredTasks].sort((a,b)=>{
 
 });
 
+//For greeting
+const getGreeting = () => {
+  const hour = new Date().getHours();
+
+  if (hour < 12) {
+    return "Good morning";
+  }
+
+  if (hour < 18) {
+    return "Good afternoon";
+  }
+
+  return "Good evening";
+};
+
 
   // For API (Asynchronous)
   useEffect(() => {
@@ -115,11 +130,12 @@ filteredTasks = [...filteredTasks].sort((a,b)=>{
     );
   }
 
+
   return (
    <div 
       className="
       min-h-screen 
-      bg-[#f8f7fd] 
+      bg-gradient-to-br from-[#f8f7fd] via-[#faf9ff] to-purple-50
       p-4 
       sm:p-6 
       md:p-8 
@@ -127,29 +143,31 @@ filteredTasks = [...filteredTasks].sort((a,b)=>{
       font-sans"
    >      
       {/* Header */}
-          <div
-            className="
-            relative
-            z-50
-            max-w-5xl
-            mx-auto
-            bg-white
-            border
-            border-purple-100
-            rounded-3xl
-            shadow-sm
-            p-5
-            sm:p-6
-            flex
-            flex-col
-            sm:flex-row
-            justify-between
-            items-center
-            sm:items-center
-            gap-4
-            "
-          >
-
+              <div
+                className="
+                relative
+                z-50
+                max-w-5xl
+                mx-auto
+                overflow-visible
+                bg-gradient-to-br
+                from-purple-50
+                via-white
+                to-indigo-50
+                border
+                border-purple-100
+                rounded-3xl
+                shadow-md
+                p-4
+                sm:p-5
+                flex
+                flex-col
+                sm:flex-row
+                justify-between
+                items-center
+                gap-5
+                "
+              >
           <div>
             {/* Logo Header */}
             <div
@@ -200,13 +218,26 @@ filteredTasks = [...filteredTasks].sort((a,b)=>{
               </h1>
 
             </div>
-          <p className="text-sm sm:text-base text-slate-500 font-medium">
-            Welcome, <span className="font-bold text-slate-800">{user?.name}</span>
-          </p>
+
+          {/* Welcome Greeting  */}
+        <div className="mt-3">
+
+              <h2
+                className="
+                text-xl
+                sm:text-2xl
+                font-bold
+                text-slate-900
+                tracking-tight
+                "
+              >
+                {getGreeting()}, {user?.name} 
+              </h2>
+            </div>       
         </div>
-      <div className="relative">
 
 
+    <div className="relative">
       <button
       onClick={()=>setShowProfileMenu(!showProfileMenu)}
         className="

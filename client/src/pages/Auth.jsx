@@ -143,45 +143,7 @@ export default function Auth() {
 
           {/* LEFT BRAND SECTION */}
         <div className="w-full lg:w-1/2 bg-[#ede9ff] border-b-2 lg:border-b-0 lg:border-r-2 border-[#dcd6ff] flex flex-col items-center justify-center p-8 lg:p-12 text-center">
-          
-          {/* Illustration */}
-          <div className="w-full max-w-[380px] mb-8 flex items-center justify-center">
-            <img
-              src={brandIllustration}
-              alt="Brand Illustration"
-              className="w-full h-auto object-contain mix-blend-multiply"
-            />
-          </div>
-
-          {/*Motivational message*/}
-          <div className="max-w-xs space-y-2">
-            <h2 className="text-2xl font-black text-[#16123f] tracking-tight">
-              Turn Plans Into Action
-            </h2>
-            <p className="text-md font-medium text-[#16123f]/70 leading-relaxed">
-               Small steps every day lead to big achievements.
-            </p>
-          </div>
-
-        </div>
-
-        {/* RIGHT AUTH SECTION */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-6 lg:p-12 bg-[#f8f6ff]">
-          
-            <div
-              className={`
-                w-full
-                ${isLogin ? "max-w-[400px]" : "max-w-[370px]"}
-                bg-[#ffffff]/60
-                backdrop-blur-md
-                border-2
-                border-[#dcd6ff]
-                rounded-[2rem]
-                ${isLogin ? "p-8" : "p-6"}
-                shadow-sm
-              `}
-            >            
-            {/* Logo Header */}
+                      {/* Logo Header */}
             <div className="
               flex
               flex-col
@@ -190,7 +152,7 @@ export default function Auth() {
               items-center
               gap-2
               sm:gap-3
-              mb-4
+              mb-8
             ">
 
               <div
@@ -231,6 +193,44 @@ export default function Auth() {
 
             </div>
 
+
+          {/* Illustration */}
+          <div className="w-full max-w-[380px] mb-8 flex items-center justify-center">
+            <img
+              src={brandIllustration}
+              alt="Brand Illustration"
+              className="w-full h-auto object-contain mix-blend-multiply"
+            />
+          </div>
+
+          {/*Motivational message*/}
+          <div className="max-w-xs space-y-2">
+            <h2 className="text-2xl font-black text-[#16123f] tracking-tight">
+              Turn Plans Into Action
+            </h2>
+            <p className="text-md font-medium text-[#16123f]/70 leading-relaxed">
+               Small steps every day lead to big achievements.
+            </p>
+          </div>
+
+        </div>
+
+        {/* RIGHT AUTH SECTION */}
+        <div className="w-full lg:w-1/2 flex items-center justify-center p-6 lg:p-12 bg-[#f8f6ff]">
+          
+            <div
+              className={`
+                w-full
+                ${isLogin ? "max-w-[400px]" : "max-w-[370px]"}
+                bg-[#ffffff]/60
+                backdrop-blur-md
+                border-2
+                border-[#dcd6ff]
+                rounded-[2rem]
+                ${isLogin ? "p-8" : "p-6"}
+                shadow-sm
+              `}
+            >            
             {/* Toggle Switching */}
             <div className="flex mb-2 bg-[#ede9ff] rounded-2xl p-1.5 border border-[#dcd6ff]">
               <button
@@ -274,7 +274,7 @@ export default function Auth() {
             >              
               {!isLogin && (
                 <div>
-                  <label>UserName</label>
+                  <label>Username</label>
                   <input
                     type="text"
                     value={name}
