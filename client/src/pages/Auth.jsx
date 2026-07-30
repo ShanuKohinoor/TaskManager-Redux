@@ -2,7 +2,7 @@ import { useState } from "react";
 import { login } from "../features/auth/authSlice";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { AlertTriangle, CheckCircle } from "lucide-react";
+import { FaExclamationTriangle, FaCheckCircle} from "react-icons/fa";
 import axios from "axios";
 import brandIllustration from "../assets/taskmngr.png";
 import smartTaskLogo from "../assets/smartTask-logo.png"
@@ -151,9 +151,8 @@ export default function Auth() {
             overflow-hidden
           "
         >
-          <CheckCircle 
-            size={14}
-            className="sm:w-4 sm:h-4 shrink-0"
+          <FaCheckCircle 
+            className="text-sm sm:text-base shrink-0"
           />
 
           <span>
@@ -523,7 +522,7 @@ export default function Auth() {
                       items-center
                       font-semibold
                     ">
-                      <AlertTriangle size={14} />
+                      <FaExclamationTriangle className="text-sm" />
                       {nameError}
                     </p>
                   )}
@@ -585,7 +584,7 @@ export default function Auth() {
                     items-center
                     font-semibold
                   ">
-                    <AlertTriangle size={14}/>
+                  <FaExclamationTriangle className="text-sm" />
                     {emailError}
                   </p>
                 )}
@@ -650,7 +649,7 @@ export default function Auth() {
                     items-center
                     font-semibold
                   ">
-                    <AlertTriangle size={14}/>
+                   <FaExclamationTriangle className="text-sm" />
                     {passwordError}
                   </p>
 
@@ -718,7 +717,7 @@ export default function Auth() {
                       items-center
                       font-semibold
                     ">
-                      <AlertTriangle size={14}/>
+                     <FaExclamationTriangle className="text-sm" />
                       {confirmPasswordError}
                     </p>
 
@@ -740,7 +739,7 @@ export default function Auth() {
                   justify-center
                   pt-2
                 ">
-                  <AlertTriangle size={16}/>
+               <FaExclamationTriangle className="text-sm" />
                   {serverError}
                 </p>
 

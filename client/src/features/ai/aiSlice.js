@@ -22,6 +22,13 @@ const aiSlice = createSlice({
     reducers: {
     clearGeneratedTasks: (state) => {
         state.generatedTasks = [];
+    },
+    removeGeneratedTask:(state,action)=>{
+
+        state.generatedTasks = state.generatedTasks.filter(
+            task => task.title !== action.payload
+        )
+
     }
     },
     extraReducers:(builder)=>{
@@ -32,8 +39,6 @@ const aiSlice = createSlice({
           })
 
           .addCase(generateAITasks.fulfilled,(state,action)=>{
-                console.log("AI RESPONSE:", action.payload)
-
             state.generatedTasks = action.payload.task.tasks
             state.loading = false;
             state.error = null
@@ -47,5 +52,5 @@ const aiSlice = createSlice({
     }
 })
 
-export const { clearGeneratedTasks } = aiSlice.actions;
+export const { clearGeneratedTasks,removeGeneratedTask } = aiSlice.actions;
 export default aiSlice.reducer

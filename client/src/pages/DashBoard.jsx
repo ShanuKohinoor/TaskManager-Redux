@@ -2,7 +2,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { fetchTasks, deleteTask, updateStatus, setSearch, setFilter,setSortBy } from "../features/tasks/taskSlice";
 import TaskForm from "../components/TaskForm";
 import { useState, useEffect } from "react";
-import { FaFilter, FaSearch, FaPlus, FaInbox, FaUserCircle, FaRobot, FaSortAmountDown } from "react-icons/fa";
+import { FaFilter, FaSearch, FaPlus, FaInbox, FaUserCircle, FaRobot, FaSortAmountDown,FaExclamationTriangle } from "react-icons/fa";
 import { FiChevronDown } from "react-icons/fi";
 import TaskCard from "../components/TaskCard";
 import TaskStats from "../components/TaskStats";
@@ -125,9 +125,9 @@ if (error) {
     <div className="min-h-screen bg-gradient-to-br from-[#f7f5ff] via-[#f2effe] to-[#e6e0ff] flex items-center justify-center px-4">
       <div className="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-red-100 p-8 text-center">
 
-        {/* Error Icon */}
+         {/* Error Icon */}
         <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-red-100 flex items-center justify-center">
-          <span className="text-4xl">⚠️</span>
+          <FaExclamationTriangle className="text-4xl text-red-500" />
         </div>
 
         {/* Error message */}

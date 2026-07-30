@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { generateAITasks } from "../features/ai/aiSlice";
+import { generateAITasks,removeGeneratedTask } from "../features/ai/aiSlice";
 import { FaRobot } from "react-icons/fa";
 import { createTask } from "../features/tasks/taskSlice";
 
@@ -19,6 +19,8 @@ export default function AITaskGenerator() {
 
   // To add AI generated task to task list
   const handleAddTask = (task) => {
+    dispatch(removeGeneratedTask(task.title))
+
     dispatch(
       createTask({
         title: task.title,
@@ -114,11 +116,11 @@ export default function AITaskGenerator() {
 
           {/* Generated Tasks */}
           <div className="mt-6 grid gap-4">
-            {[...generatedTasks]
-              .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))   // To get dates in correct order
-              .map((task, index) => (
-                <div
-            key={index}
+
+            {generatedTasks.map((task,index)=>(
+
+          <div
+            key={task.title}
              className="bg-white border border-[#d0c4ff] rounded-xl p-4 hover:shadow-md transition overflow-hidden"          >
             <h3 className="text-lg font-bold text-[#1a1843]">
               {task.title}
