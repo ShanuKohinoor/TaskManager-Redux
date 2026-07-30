@@ -4,7 +4,7 @@ import { Routes,Route } from "react-router-dom";
 import { lazy,Suspense } from "react";
 
 const Login = lazy(()=> import('./pages/Auth'))
-const DashBoard = lazy(()=> import ('./pages/DashBoard'))
+const Dashboard = lazy(()=> import ('./pages/DashBoard'))
 const Profile = lazy(()=>import('./pages/Profile'))
 
 
@@ -16,7 +16,7 @@ export default function App(){
         <Route path="/" element={<Login/>}/>
         <Route path="/dashboard" element={
           <Protected>
-                <DashBoard/>
+                <Dashboard/>
           </Protected>
         }/>
         <Route

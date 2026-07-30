@@ -4,6 +4,7 @@ import { generateAITasks } from "../features/ai/aiSlice";
 import { FaRobot } from "react-icons/fa";
 import { createTask } from "../features/tasks/taskSlice";
 
+
 export default function AITaskGenerator() {
   const { generatedTasks, loading, error } = useSelector((state) => state.ai);
 

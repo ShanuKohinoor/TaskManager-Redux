@@ -19,8 +19,10 @@ export const generateAITasks = createAsyncThunk(
 const aiSlice = createSlice({
     name: 'ai',
     initialState,
-    reducers:{
-
+    reducers: {
+    clearGeneratedTasks: (state) => {
+        state.generatedTasks = [];
+    }
     },
     extraReducers:(builder)=>{
         builder
@@ -45,5 +47,5 @@ const aiSlice = createSlice({
     }
 })
 
-
+export const { clearGeneratedTasks } = aiSlice.actions;
 export default aiSlice.reducer

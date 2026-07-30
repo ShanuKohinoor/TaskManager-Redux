@@ -13,7 +13,7 @@ export default function TaskStats(){
 
 
     return(
-        <div className="max-w-5xl mx-auto mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="max-w-6xl mx-auto mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
 
             {/* Total Tasks */}
             <div className="bg-[#faf5ff] border border-[#a78bfa] rounded-2xl p-5 flex items-center justify-between shadow-sm hover:shadow-md transition">

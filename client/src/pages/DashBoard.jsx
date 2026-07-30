@@ -1,5 +1,4 @@
 import { useSelector, useDispatch } from "react-redux";
-import { logout } from "../features/auth/authSlice";
 import { fetchTasks, deleteTask, updateStatus, setSearch, setFilter,setSortBy } from "../features/tasks/taskSlice";
 import TaskForm from "../components/TaskForm";
 import { useState, useEffect } from "react";
@@ -10,9 +9,11 @@ import TaskStats from "../components/TaskStats";
 import { useNavigate } from "react-router-dom";
 import AITaskGenerator from "../components/AITaskGenerator";
 import smartTaskLogo from "../assets/smartTask-logo.png"
+import { logout } from "../features/auth/authSlice";
+import { clearGeneratedTasks } from "../features/ai/aiSlice";
 
 
-export default function DashBoard() {
+export default function Dashboard() {
   const { user } = useSelector((state) => state.auth);
   const { tasks, search, filter,sortBy, loading, error } = useSelector((state) => state.task);
   const dispatch = useDispatch();
@@ -130,8 +131,7 @@ if (error) {
         </div>
 
         {/* Error message */}
-        <h2 className="text-
-        2xl font-bold text-slate-800">
+        <h2 className="text-2xl font-bold text-slate-800">
           Oops! {error}
         </h2>
 
@@ -141,7 +141,7 @@ if (error) {
           onClick={() => dispatch(fetchTasks())}
           className="mt-6 px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-2xl font-semibold transition cursor-pointer"
         >
-         Create New Task
+          Try again
         </button>
       </div>
     </div>
@@ -150,22 +150,28 @@ if (error) {
 
 
   return (
-   <div 
-      className="
-      min-h-screen 
-      bg-gradient-to-br from-[#f7f5ff] via-[#f2effe] to-[#e6e0ff]
-      p-4 
-      sm:p-6 
-      md:p-8 
-      text-slate-800 
-      font-sans"
-   >      
-      {/* Header */}
+            <div 
+            className="
+            relative
+            min-h-screen 
+            bg-gradient-to-br 
+            from-[#f8f7ff] 
+            via-[#f2effe] 
+            to-[#e9e3ff]
+            p-4 
+            sm:p-6 
+            md:p-8 
+            text-slate-800 
+            font-sans
+            overflow-x-hidden
+            "
+            >
+        {/* Header */}
               <div
                 className="
                 relative
                 z-50
-                max-w-5xl
+                max-w-6xl
                 mx-auto
                 overflow-visible
                 bg-gradient-to-br
@@ -331,6 +337,7 @@ if (error) {
       <button
 
       onClick={()=>{
+      dispatch(clearGeneratedTasks());
 
       dispatch(logout());
 
@@ -367,7 +374,7 @@ if (error) {
       {/*Add + Search + Filter */}
             <div
             className="
-            max-w-5xl
+            max-w-6xl
             mx-auto
             mt-6
             bg-white
@@ -532,7 +539,7 @@ if (error) {
       
 
       {/* Task List */}
-      <div className="max-w-5xl mx-auto mt-6">
+      <div className="max-w-6xl mx-auto mt-6">
         {filteredTasks.length === 0 ? (
           <div className="bg-white border border-dashed border-purple-200 rounded-3xl p-12 text-center flex flex-col items-center justify-center shadow-sm">
             <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center mb-4">
@@ -546,7 +553,7 @@ if (error) {
               onClick={() => setShowAI(true)}
               className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-bold px-5 py-2.5 rounded-2xl transition-all shadow-md cursor-pointer"
             >
-              <FaRobot /> Generate Tasks with AI
+              <FaRobot /> Get AI Task Suggestions
             </button>
           </div>
         ) : (
@@ -570,7 +577,7 @@ if (error) {
       <div className="fixed right-4 bottom-6 md:right-6 md:top-1/2 md:bottom-auto md:-translate-y-1/2 z-40 flex items-center gap-3">
         {showTip && (
           <div className="relative bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl animate-bounce flex items-center gap-2 max-w-[220px] sm:max-w-none">
-            <span>Try AI Assistant to quickly generate tasks or plan your day!</span>
+            <span>Need ideas? Use AI Assistant for task suggestions. Plan your day!</span>
             <button 
               onClick={(e) => {
                 e.stopPropagation();
